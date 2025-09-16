@@ -1,32 +1,36 @@
 import { LOGO_URL } from "../utils/constants";
-import {useState} from "react";
+import {useContext, useState} from "react";
 import {Link} from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import '../../index.css';  
+import UserContext from "../utils/UserContext";
 const Header=()=>{
     const [btnNameReact,setbtnNameReact]=useState("Login");
     const OnlineStatus=useOnlineStatus();
-    return (
-    <div className="header">
+   const {loggedInUser}=useContext(UserContext);
+    console.log(loggedInUser);
+    return(
+    <div className="flex justify-between m-2 shadow-lg ">
         <div className="logo-container">
-            <img className="logo"src={LOGO_URL}
+            <img className="w-56" src={LOGO_URL} 
             alt="applogo"/>
     </div>
     
-    <div className="nav-items">
-        <ul>
-            <li>
+    <div className="flex items-center">
+        <ul className="flex p-4 m-4">
+            <li className="px-4">
                 Online Status :{OnlineStatus?"✅":"🔴"}
             </li>
-            <li>
+            <li className="px-4">
             <Link to="/">Home</Link>
             </li>
-            <li>
+            <li className="px-4">
                <Link to="/about"> About us </Link>
                 </li>
-            <li>
+            <li className="px-4"> 
                 <Link to="/contact">Contact us</Link>
             </li>
-            <li>cart</li>
+            <li className="px-4">cart</li>
             <button className="login" 
             onClick={()=>{
               btnNameReact==="Login"?
@@ -37,10 +41,11 @@ const Header=()=>{
             >
             {btnNameReact}
             </button>
+            <li className="px-4 font-bold">{loggedInUser}</li>
        </ul>
     </div>
     </div>
- );
+    );
 };
 
 export default Header;

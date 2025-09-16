@@ -9,11 +9,11 @@ const RestaurantCard=(props)=>{
     }=resData?.info;
     const {deliveryTime}=resData?.info.sla
     return (
-        <div className="rescard">
-        <img className="reslogo"
+        <div className="p-4 m-4 rounded-lg bg-gray-50 w-52 hover:bg-gray-100">
+        <img className="rounded-lg"
         alt="logo" src={CDN_URL + resData.info.cloudinaryImageId} 
         />
-        <h3>{name}</h3>
+        <h3 className="py-4 text-lg font-bold">{name}</h3>
         <h4>{cuisines.join(", ")}</h4>
         <h4>{avgRating}stars</h4>
         <h4>{costForTwo}</h4>

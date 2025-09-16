@@ -9,7 +9,7 @@ const Body=()=>{
     const[filteredRestaurant,setfilteredRestaurant]=useState([]);
     const [SearchText,setSearchText]=useState("");
     const OnlineStatus=useOnlineStatus();
-    console.log("Body Rendered");
+    console.log("Body Rendered",ListOfRestaurants);
     useEffect(()=>{
         fetchData();
     },[])
@@ -33,13 +33,14 @@ const Body=()=>{
 
     return (
         <div className="body">
-            <div className="filter">
-                <div className="search">
-                    <input type="text" className="search-box" value={SearchText}
+            <div className="flex filter">
+                <div className="p-4 m-4 search">
+                    <input type="text" className="border border-black border-solid" value={SearchText}
                     onChange={(e)=>{
                         setSearchText(e.target.value);
                     }}/>
-                    <button onClick={()=>{
+                    <button className="px-4 py-2 m-4 bg-green-100 rounded-lg" 
+                    onClick={()=>{
                         console.log("Search text");
                         const filteredRestaurant=ListOfRestaurants.filter((res)=>
                             res.info.name.toLowerCase().includes(SearchText.toLocaleLowerCase())
@@ -48,7 +49,8 @@ const Body=()=>{
 
                     }}>Search</button>
                 </div>
-                <button className="filter-btn" onClick={()=>{
+                <div className="justify-center p-4 m-4">
+                    <button className="px-4 py-2 m-4 bg-gray-100 rounded-lg" onClick={()=>{
                     const filteredList=ListOfRestaurants.filter(
                         (res) => res.info.avgRating>4
                     );
@@ -58,15 +60,16 @@ const Body=()=>{
             
                     >
                     Top Rated Restaurants</button>
+
+                </div>
+                
             </div>
-            <div className="Res-container">
+            <div className="flex flex-wrap ">
                 {
                     filteredRestaurant.map((restaurant) => (
                     <Link key={restaurant.info.id} 
                     to={"/restaurants/"+restaurant.info.id}>
-                    <RestaurantCard key={restaurant.info.id} resData={restaurant}/></Link>
-                ))
-                }
+                    <RestaurantCard key={restaurant.info.id} resData={restaurant}/></Link>))}
             </div>
             
         </div>

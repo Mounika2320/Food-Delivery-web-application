@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import Header from "./components/Header";
 import Body from "./components/Body";
@@ -7,14 +7,25 @@ import Contact from "./components/Contact";
 import Error from "./components/Error";
 import RestaurantMenu from "./components/RestaurantMenu";
 import { createBrowserRouter,RouterProvider,Outlet } from "react-router-dom";
+import UserContext from "./utils/UserContext";
 const AppLayout=() => {
+   const [UserName,setUserName]=useState();
+useEffect(()=>{
+   const data={
+      name:"Mounika",
+   };
+   setUserName(data.name);
+},[]);
    return (
+   <UserContext.Provider value={{loggedInUser:UserName}}>
    <div className="app"> 
    < Header/>
    <Outlet/>
    </div>
+   </UserContext.Provider>
    );
 };
+
 const appRouter=createBrowserRouter([
    {
       path:"/",
